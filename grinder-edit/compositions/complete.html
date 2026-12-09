@@ -1,0 +1,98 @@
+<html
+  data-composition-variables='[
+    {"id":"completeLine1","type":"string","label":"Baris 1","default":"SEMUA LENGKAP"},
+    {"id":"completeLine2a","type":"string","label":"Baris 2 (sebelum nombor)","default":"DALAM"},
+    {"id":"completeNum","type":"string","label":"Nombor","default":"1"},
+    {"id":"completeLine2b","type":"string","label":"Baris 2 (selepas nombor)","default":"KOTAK"}
+  ]'
+>
+  <template>
+    <style>
+      #root {
+        position: absolute;
+        inset: 0;
+      }
+      #complete-block {
+        position: absolute;
+        left: 120px;
+        width: 840px;
+        top: 320px;
+        text-align: center;
+        font-family: "League Gothic", sans-serif;
+        color: #fff;
+        -webkit-text-stroke: 6px #111;
+        paint-order: stroke fill;
+        text-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+      }
+      #complete-l1 {
+        display: block;
+        font-size: 150px;
+        line-height: 0.95;
+      }
+      #complete-l1 .w {
+        display: inline-block;
+        margin: 0 14px;
+      }
+      #complete-l2 {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 22px;
+        margin-top: 12px;
+        font-size: 118px;
+        line-height: 1;
+      }
+      #complete-num-box {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 128px;
+        height: 128px;
+        border-radius: 26px;
+        background: #ffd60a;
+        color: #111;
+        text-shadow: none;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+    </style>
+    <div id="root" data-composition-id="complete" data-width="1080" data-height="1920">
+      <div id="complete-block" class="clip" data-start="0" data-duration="2.1">
+        <span id="complete-l1"
+          ><span id="complete-w1" class="w" data-var-text="completeLine1">SEMUA LENGKAP</span></span
+        >
+        <div id="complete-l2">
+          <span id="complete-w2" data-var-text="completeLine2a">DALAM</span>
+          <span id="complete-num-box"><span id="complete-num" data-var-text="completeNum">1</span></span>
+          <span id="complete-w3" data-var-text="completeLine2b">KOTAK</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Whole line blurs in.
+      tl.fromTo(
+        "#complete-w1",
+        { opacity: 0, filter: "blur(10px)", scale: 1.06 },
+        { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.2, ease: "power4.out" },
+        0.1,
+      );
+      // Second line: words from grey to white, number box springs in.
+      tl.fromTo("#complete-w2", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13 }, 0.32);
+      tl.fromTo(
+        "#complete-num-box",
+        { scale: 0, rotation: -14 },
+        { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" },
+        0.42,
+      );
+      tl.fromTo("#complete-w3", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13 }, 0.5);
+      // Exit.
+      tl.to(
+        ["#complete-w1", "#complete-w2", "#complete-num-box", "#complete-w3"],
+        { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power3.in", stagger: 0.025 },
+        1.84,
+      );
+      window.__timelines = window.__timelines || {};
+      window.__timelines["complete"] = tl;
+    </script>
+  </template>
+</html>

@@ -1,0 +1,103 @@
+<html
+  data-composition-variables='[
+    {"id":"featHead","type":"string","label":"Tajuk","default":"KENAPA SET NI BEST?"},
+    {"id":"feat1","type":"string","label":"Ciri 1","default":"Nampak semua isi"},
+    {"id":"feat2","type":"string","label":"Ciri 2","default":"Mudah dibawa"},
+    {"id":"feat3","type":"string","label":"Ciri 3","default":"Tersusun kemas"}
+  ]'
+>
+  <template>
+    <style>
+      #root {
+        position: absolute;
+        inset: 0;
+      }
+      #feat-wrap {
+        position: absolute;
+        left: 130px;
+        top: 300px;
+        width: 760px;
+      }
+      #feat-head {
+        font-family: "League Gothic", sans-serif;
+        font-size: 96px;
+        line-height: 1;
+        color: #ffd60a;
+        -webkit-text-stroke: 6px #111;
+        paint-order: stroke fill;
+        text-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+        margin-bottom: 22px;
+      }
+      .chip {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        width: fit-content;
+        margin-bottom: 18px;
+        padding: 14px 30px 14px 14px;
+        border-radius: 999px;
+        background: rgba(14, 16, 22, 0.82);
+        border: 2px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 42px;
+        color: #fff;
+      }
+      .tick {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #ffd60a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+      }
+      .tick svg {
+        width: 34px;
+        height: 34px;
+      }
+    </style>
+    <div id="root" data-composition-id="features" data-width="1080" data-height="1920">
+      <div id="feat-wrap" class="clip" data-start="0" data-duration="3.0">
+        <div id="feat-head" data-var-text="featHead">KENAPA SET NI BEST?</div>
+        <div id="feat-c1" class="chip">
+          <span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span data-var-text="feat1">Nampak semua isi</span>
+        </div>
+        <div id="feat-c2" class="chip">
+          <span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span data-var-text="feat2">Mudah dibawa</span>
+        </div>
+        <div id="feat-c3" class="chip">
+          <span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span data-var-text="feat3">Tersusun kemas</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Heading: per-letter-ish feel via a quick blur-in.
+      tl.fromTo("#feat-head", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.08);
+      // Chips land one by one (pop sfx at each landing, 0.4 / 0.85 / 1.3 s).
+      ["#feat-c1", "#feat-c2", "#feat-c3"].forEach((id, i) => {
+        const t = 0.28 + i * 0.45;
+        tl.fromTo(
+          id,
+          { opacity: 0, x: -70, scale: 0.9, filter: "blur(6px)" },
+          { opacity: 1, x: 0, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "back.out(1.5)" },
+          t,
+        );
+      });
+      // Exit together with the cut.
+      tl.to(
+        ["#feat-head", "#feat-c1", "#feat-c2", "#feat-c3"],
+        { opacity: 0, x: 40, filter: "blur(8px)", duration: 0.18, ease: "power3.in", stagger: 0.03 },
+        2.7,
+      );
+      window.__timelines = window.__timelines || {};
+      window.__timelines["features"] = tl;
+    </script>
+  </template>
+</html>

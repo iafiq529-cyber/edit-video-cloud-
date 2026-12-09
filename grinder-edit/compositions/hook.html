@@ -1,0 +1,79 @@
+<html
+  data-composition-variables='[
+    {"id":"hookLine1","type":"string","label":"Hook baris 1","default":"GRINDER DALAM"},
+    {"id":"hookLine2","type":"string","label":"Hook baris 2","default":"KOTAK KACA?!"},
+    {"id":"hookSub","type":"string","label":"Hook sub","default":"Set paling kemas & lengkap"}
+  ]'
+>
+  <template>
+    <style>
+      #root {
+        position: absolute;
+        inset: 0;
+      }
+      #hook-block {
+        position: absolute;
+        left: 120px;
+        width: 840px;
+        top: 330px;
+        text-align: center;
+      }
+      .hook-line {
+        display: block;
+        font-family: "League Gothic", sans-serif;
+        font-size: 146px;
+        line-height: 0.95;
+        letter-spacing: 1px;
+        color: #fff;
+        -webkit-text-stroke: 7px #111;
+        paint-order: stroke fill;
+        text-shadow:
+          0 6px 0 rgba(0, 0, 0, 0.35),
+          0 10px 40px rgba(0, 0, 0, 0.55);
+      }
+      #hook-l2 {
+        color: #ffd60a;
+      }
+      #hook-sub {
+        margin-top: 26px;
+        display: inline-block;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 40px;
+        color: #111;
+        background: #fff;
+        padding: 12px 28px 14px;
+        border-radius: 999px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+    </style>
+    <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+      <div id="hook-block" class="clip" data-start="0" data-duration="2.5">
+        <span id="hook-l1" class="hook-line" data-var-text="hookLine1">GRINDER DALAM</span>
+        <span id="hook-l2" class="hook-line" data-var-text="hookLine2">KOTAK KACA?!</span>
+        <span id="hook-sub" data-var-text="hookSub">Set paling kemas &amp; lengkap</span>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Frame 0 already shows the hook (it is the thumbnail): only a scale settle.
+      tl.fromTo("#hook-l1", { scale: 1.12, opacity: 1 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 0);
+      tl.fromTo("#hook-l2", { scale: 1.25, opacity: 1 }, { scale: 1, duration: 0.55, ease: "back.out(1.6)" }, 0.06);
+      // Sub-line blurs in on the second beat.
+      tl.fromTo(
+        "#hook-sub",
+        { opacity: 0, y: 18, filter: "blur(8px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power4.out" },
+        0.85,
+      );
+      // Exit with the cut: blur-out and fade, quicker than the entrance.
+      tl.to(
+        ["#hook-l1", "#hook-l2", "#hook-sub"],
+        { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power3.in", stagger: 0.03 },
+        2.22,
+      );
+      window.__timelines = window.__timelines || {};
+      window.__timelines["hook"] = tl;
+    </script>
+  </template>
+</html>

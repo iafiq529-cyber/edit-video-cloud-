@@ -1,0 +1,139 @@
+<html
+  data-composition-variables='[
+    {"id":"partsHead","type":"string","label":"Tajuk","default":"APA DALAM KOTAK?"},
+    {"id":"part1","type":"string","label":"Komponen 1","default":"MESIN GRINDER"},
+    {"id":"part2","type":"string","label":"Komponen 2","default":"CAKERA POTONG"},
+    {"id":"part3","type":"string","label":"Komponen 3","default":"PEMEGANG SISI"},
+    {"id":"part4","type":"string","label":"Komponen 4","default":"PENGHADANG"}
+  ]'
+>
+  <template>
+    <style>
+      #root {
+        position: absolute;
+        inset: 0;
+      }
+      #parts-stage {
+        position: absolute;
+        inset: 0;
+      }
+      #parts-head {
+        position: absolute;
+        left: 120px;
+        width: 840px;
+        top: 300px;
+        text-align: center;
+        font-family: "League Gothic", sans-serif;
+        font-size: 112px;
+        line-height: 1;
+        color: #fff;
+        -webkit-text-stroke: 6px #111;
+        paint-order: stroke fill;
+        text-shadow: 0 8px 34px rgba(0, 0, 0, 0.6);
+      }
+      #parts-head b {
+        color: #ffd60a;
+        font-weight: inherit;
+      }
+      #parts-lines {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: visible;
+      }
+      .dot {
+        position: absolute;
+        width: 34px;
+        height: 34px;
+        margin: -17px 0 0 -17px;
+        border-radius: 50%;
+        background: #ffd60a;
+        border: 6px solid #fff;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      }
+      .pill {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        white-space: nowrap;
+        padding: 12px 28px 12px 12px;
+        border-radius: 999px;
+        background: rgba(14, 16, 22, 0.86);
+        border: 2px solid rgba(255, 214, 10, 0.75);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 38px;
+        color: #fff;
+      }
+      .num {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #ffd60a;
+        color: #111;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        font-weight: 900;
+        flex: none;
+      }
+    </style>
+    <div id="root" data-composition-id="parts" data-width="1080" data-height="1920">
+      <div id="parts-stage" class="clip" data-start="0" data-duration="4.75" data-layout-allow-overlap>
+        <div id="parts-head"><span data-var-text="partsHead">APA DALAM KOTAK?</span></div>
+
+        <svg id="parts-lines" viewBox="0 0 1080 1920" data-layout-ignore>
+          <line id="parts-ln1" x1="560" y1="918" x2="560" y2="918" stroke="#ffd60a" stroke-width="6" stroke-linecap="round" style="opacity: 0" />
+          <line id="parts-ln2" x1="333" y1="1000" x2="333" y2="1000" stroke="#ffd60a" stroke-width="6" stroke-linecap="round" style="opacity: 0" />
+          <line id="parts-ln3" x1="540" y1="792" x2="540" y2="792" stroke="#ffd60a" stroke-width="6" stroke-linecap="round" style="opacity: 0" />
+          <line id="parts-ln4" x1="672" y1="960" x2="672" y2="960" stroke="#ffd60a" stroke-width="6" stroke-linecap="round" style="opacity: 0" />
+        </svg>
+
+        <div id="parts-d1" class="dot" style="left: 560px; top: 900px"></div>
+        <div id="parts-d2" class="dot" style="left: 315px; top: 1000px"></div>
+        <div id="parts-d3" class="dot" style="left: 540px; top: 810px"></div>
+        <div id="parts-d4" class="dot" style="left: 690px; top: 960px"></div>
+
+        <div id="parts-p1" class="pill" style="left: 540px; top: 1172px"><span class="num">1</span><span data-var-text="part1">MESIN GRINDER</span></div>
+        <div id="parts-p2" class="pill" style="left: 668px; top: 1000px"><span class="num">2</span><span data-var-text="part2">CAKERA POTONG</span></div>
+        <div id="parts-p3" class="pill" style="left: 540px; top: 650px"><span class="num">3</span><span data-var-text="part3">PEMEGANG SISI</span></div>
+        <div id="parts-p4" class="pill" style="left: 312px; top: 960px"><span class="num">4</span><span data-var-text="part4">PENGHADANG</span></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Header lands with the cut, holds dead still, leaves before the CTA.
+      tl.fromTo("#parts-head", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.05);
+      tl.to("#parts-head", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 4.4);
+
+      // Each part: camera lands (root timeline) -> dot pops -> line draws -> pill springs in.
+      // Line end points run from the dot to the pill's near edge.
+      const parts = [
+        { n: 1, at: 0.45, out: 1.28, x2: 560, y2: 1134 },
+        { n: 2, at: 1.65, out: 2.33, x2: 452, y2: 1000 },
+        { n: 3, at: 2.7, out: 3.38, x2: 540, y2: 690 },
+        { n: 4, at: 3.75, out: 4.42, x2: 498, y2: 960 },
+      ];
+      parts.forEach((p) => {
+        const d = `#parts-d${p.n}`, l = `#parts-ln${p.n}`, pl = `#parts-p${p.n}`;
+        tl.fromTo(d, { scale: 0, opacity: 1 }, { scale: 1, duration: 0.3, ease: "back.out(2.2)" }, p.at);
+        tl.to(l, { opacity: 1, attr: { x2: p.x2, y2: p.y2 }, duration: 0.18, ease: "power2.out" }, p.at + 0.06);
+        tl.fromTo(
+          pl,
+          { xPercent: -50, yPercent: -50, scale: 0.6, opacity: 0 },
+          { xPercent: -50, yPercent: -50, scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.7)" },
+          p.at + 0.14,
+        );
+        // Leave clean and fast, just before the camera moves on.
+        tl.to([d, l, pl], { opacity: 0, duration: 0.14, ease: "power2.in" }, p.out);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["parts"] = tl;
+    </script>
+  </template>
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      body {
+        font-family: "Montserrat", sans-serif;
+      }
+      /* Camera rig: every footage clip lives inside it; punch-ins and the
+         per-part zooms move this wrapper, never the timed media. */
+      #cam {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        z-index: 1;
+        overflow: hidden;
+      }
+      #cam .shot {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      #top-scrim {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 900px;
+        z-index: 2;
+        pointer-events: none;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.62) 0%,
+          rgba(0, 0, 0, 0.38) 45%,
+          rgba(0, 0, 0, 0) 100%
+        );
+      }
+      #flash {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        background: #fff;
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="15"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- ============ FOOTAGE (watermark already removed, trimmed) ============ -->
+      <div id="cam" data-layout-ignore>
+        <!-- swing 1: source 1.10–3.60 -->
+        <video
+          id="shot-1"
+          class="clip shot"
+          src="assets/video/grinder-clean.mp4"
+          muted
+          playsinline
+          data-start="0"
+          data-duration="2.5"
+          data-media-start="1.10"
+          data-track-index="0"
+        ></video>
+        <!-- swing 2: source 4.20–6.30 (pause 3.6–4.2 cut) -->
+        <video
+          id="shot-2"
+          class="clip shot"
+          src="assets/video/grinder-clean.mp4"
+          muted
+          playsinline
+          data-start="2.5"
+          data-duration="2.1"
+          data-media-start="4.20"
+          data-track-index="0"
+        ></video>
+        <!-- swing 3: source 7.30–10.30 (pause 6.3–7.3 cut) -->
+        <video
+          id="shot-3"
+          class="clip shot"
+          src="assets/video/grinder-clean.mp4"
+          muted
+          playsinline
+          data-start="4.6"
+          data-duration="3.0"
+          data-media-start="7.30"
+          data-track-index="0"
+        ></video>
+        <!-- settled hero shot: source 10.30–13.00 -->
+        <video
+          id="shot-4"
+          class="clip shot"
+          src="assets/video/grinder-clean.mp4"
+          muted
+          playsinline
+          data-start="7.6"
+          data-duration="2.7"
+          data-media-start="10.30"
+          data-track-index="0"
+        ></video>
+        <!-- last frame held for the part tour and the CTA -->
+        <img
+          id="shot-hold"
+          class="clip shot"
+          src="assets/video/end-still.jpg"
+          alt=""
+          data-start="10.3"
+          data-duration="4.7"
+          data-track-index="0"
+        />
+      </div>
+
+      <div id="top-scrim" data-layout-ignore></div>
+
+      <!-- ============ GRAPHICS SCENES ============ -->
+      <div
+        id="hook"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="2.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 5"
+      ></div>
+      <div
+        id="complete"
+        data-composition-id="complete"
+        data-composition-src="compositions/complete.html"
+        data-start="2.5"
+        data-duration="2.1"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 5"
+      ></div>
+      <div
+        id="features"
+        data-composition-id="features"
+        data-composition-src="compositions/features.html"
+        data-start="4.6"
+        data-duration="3.0"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 5"
+      ></div>
+      <div
+        id="parts"
+        data-composition-id="parts"
+        data-composition-src="compositions/parts.html"
+        data-start="7.6"
+        data-duration="4.75"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 5"
+      ></div>
+      <div
+        id="cta"
+        data-composition-id="cta"
+        data-composition-src="compositions/cta.html"
+        data-start="12.25"
+        data-duration="2.75"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 6"
+      ></div>
+
+      <div id="flash" data-layout-ignore></div>
+
+      <!-- ============ SOUND EFFECTS (peaks land 1 frame after the picture) ============ -->
+      <audio id="sfx-hook-impact" class="clip" src="assets/sfx/impact-bass-1.mp3"
+        data-start="0" data-duration="1.6" data-volume="0.55" data-fade-out="0.6" data-track-index="2"></audio>
+      <audio id="sfx-cut-1" class="clip" src="assets/sfx/whoosh-short.mp3"
+        data-start="2.37" data-duration="0.575" data-volume="0.85" data-track-index="2"></audio>
+      <audio id="sfx-sparkle" class="clip" src="assets/sfx/sparkle.mp3"
+        data-start="3.05" data-duration="1.2" data-volume="0.28" data-fade-out="0.5" data-track-index="2"></audio>
+      <audio id="sfx-cut-2" class="clip" src="assets/sfx/whoosh-cinematic.mp3"
+        data-start="4.33" data-duration="0.75" data-media-start="2.2" data-volume="0.75" data-fade-out="0.25" data-track-index="2"></audio>
+      <audio id="sfx-chip-1" class="clip" src="assets/sfx/pop.mp3"
+        data-start="4.91" data-duration="0.45" data-volume="1.6" data-track-index="3"></audio>
+      <audio id="sfx-chip-2" class="clip" src="assets/sfx/click-soft.mp3"
+        data-start="5.40" data-duration="0.366" data-volume="2.2" data-track-index="2"></audio>
+      <audio id="sfx-chip-3" class="clip" src="assets/sfx/pop.mp3"
+        data-start="5.81" data-duration="0.45" data-volume="1.6" data-track-index="2"></audio>
+      <audio id="sfx-cut-3" class="clip" src="assets/sfx/whoosh-short.mp3"
+        data-start="7.47" data-duration="0.575" data-volume="0.85" data-track-index="2"></audio>
+      <audio id="sfx-part-1" class="clip" src="assets/sfx/pop.mp3"
+        data-start="8.11" data-duration="0.45" data-volume="1.6" data-track-index="2"></audio>
+      <audio id="sfx-part-2" class="clip" src="assets/sfx/click-soft.mp3"
+        data-start="9.31" data-duration="0.366" data-volume="2.2" data-track-index="2"></audio>
+      <audio id="sfx-part-3" class="clip" src="assets/sfx/pop.mp3"
+        data-start="10.36" data-duration="0.45" data-volume="1.6" data-track-index="2"></audio>
+      <audio id="sfx-part-4" class="clip" src="assets/sfx/click-soft.mp3"
+        data-start="11.41" data-duration="0.366" data-volume="2.2" data-track-index="2"></audio>
+      <audio id="sfx-riser" class="clip" src="assets/sfx/riser.mp3"
+        data-start="11.21" data-duration="1.3" data-media-start="2.2" data-volume="0.4" data-fade-in="0.3" data-fade-out="0.08" data-track-index="3"></audio>
+      <audio id="sfx-cta-impact" class="clip" src="assets/sfx/impact-bass-2.mp3"
+        data-start="12.40" data-duration="0.69" data-media-start="1.9" data-volume="0.5" data-track-index="2"></audio>
+      <audio id="sfx-cta-pop" class="clip" src="assets/sfx/pop.mp3"
+        data-start="12.86" data-duration="0.45" data-volume="1.6" data-track-index="3"></audio>
+    </div>
+
+    <script>
+      // Camera: transform-origin top-left, so a zoom of scale s that puts source
+      // point (px,py) at screen point (sx,sy) is x = sx - s*px, y = sy - s*py,
+      // clamped to [W(1-s),0] x [H(1-s),0] so the frame edge never shows.
+      const W = 1080, H = 1920;
+      const center = (s) => ({ scale: s, x: (W * (1 - s)) / 2, y: (H * (1 - s)) / 2 });
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#cam", { transformOrigin: "0 0" });
+
+      // Hook: frame 0 already punched in, settles fast.
+      tl.fromTo("#cam", center(1.14), { ...center(1.0), duration: 0.7, ease: "expo.out" }, 0);
+
+      // Cut 1 (2.5): punch-in from centre.
+      tl.set("#cam", center(1.16), 2.5);
+      tl.to("#cam", { ...center(1.0), duration: 0.6, ease: "expo.out" }, 2.5);
+
+      // Cut 2 (4.6): punch-in anchored on the handle/hand (top centre).
+      tl.set("#cam", { scale: 1.18, x: (W * (1 - 1.18)) / 2, y: 0 }, 4.6);
+      tl.to("#cam", { ...center(1.0), duration: 0.7, ease: "power3.out" }, 4.6);
+
+      // Cut 3 (7.6): clean wide, then the part tour.
+      tl.set("#cam", center(1.0), 7.6);
+      const S = 1.5;
+      const parts = [
+        { at: 7.75, x: -360, y: -440 }, // 1 grinder  (src 600,880)
+        { at: 8.95, x: 0, y: -890 }, //    2 disc     (src 210,1260)
+        { at: 10.0, x: -180, y: -930 }, // 3 handle   (src 480,1260)
+        { at: 11.05, x: -540, y: -870 }, //4 guard    (src 820,1220)
+      ];
+      parts.forEach((p) =>
+        tl.to("#cam", { scale: S, x: p.x, y: p.y, duration: 0.42, ease: "power3.inOut" }, p.at),
+      );
+      // Pull back out under the CTA.
+      tl.to("#cam", { ...center(1.0), duration: 0.6, ease: "power2.inOut" }, 12.1);
+
+      // White flash on each cut so the jump reads as intended.
+      tl.set("#flash", { opacity: 0 }, 0);
+      [2.5, 4.6, 7.6].forEach((t) =>
+        tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, t),
+      );
+
+      // Top scrim only while the top copy is up; it fades out for the CTA (which has its own).
+      tl.fromTo("#top-scrim", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.inOut" }, 12.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
