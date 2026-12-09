@@ -25,3 +25,7 @@ ialah halusinasi biasa Whisper pada audio senyap (keyakinan sangat rendah), jadi
 | 4.6–7.6 | **KENAPA SET NI BEST?** ✓ Nampak semua isi ✓ Mudah dibawa ✓ Tersusun kemas | whoosh sinematik, pop ×3 |
 | 7.6–12.3 | **APA DALAM KOTAK?** → ① Mesin Grinder ② Cakera Potong ③ Pemegang Sisi ④ Penghadang (kamera zoom ke setiap satu) | whoosh, pop/klik ×4 |
 | 12.3–15.0 | **NAK SET NI?** · butang "KOMEN “NAK” SEKARANG" | riser → impact, pop |
+
+## Muzik latar
+Groove funk elektronik (~116 BPM) dijana dengan MusicGen, bermula penuh dari frame 0, mengecil di bawah
+riser (11.1–12.3 s) dan kembali penuh pada hentakan CTA (12.4 s), fade-out 0.8 s di hujung.
